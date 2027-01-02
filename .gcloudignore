@@ -1,0 +1,16 @@
+.git/
+.github/
+.env
+.env.*
+.venv/
+venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+*.log
+*.zip
+.DS_Store
+.firebaserc
+Dockerfile
+.dockerignore
+docker-compose.yml
