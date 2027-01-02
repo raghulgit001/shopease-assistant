@@ -1,0 +1,17 @@
+services:
+  shopease-api:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: shopease-assistant
+    ports:
+      - "8080:8080"
+    env_file:
+      - path: .env
+        required: false
+    environment:
+      - PORT=8080
+      - LLM_MODE=${LLM_MODE:-demo}
+      - LLM_MODEL=${LLM_MODEL:-google/gemma-4-26b-a4b-it:free}
+      - MAX_COST_PER_REQUEST_USD=${MAX_COST_PER_REQUEST_USD:-0.01}
+    restart: unless-stopped
